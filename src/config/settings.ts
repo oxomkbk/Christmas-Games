@@ -1,0 +1,7 @@
+/** What the visitor has chosen for the ride. Kept in this browser only. */
+export interface Settings { level: 'easy' | 'normal' | 'hard'; music: number; fx: number; steer: number; soft: boolean; intro: boolean; buzz: boolean; quality: 'auto' | 'high' | 'balanced' | 'low' }
+const KEY = 'xmas.settings', calm = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+export const defaults = (): Settings => ({ level: 'normal', music: 0.8, fx: 0.8, steer: 1, soft: calm(), intro: false, buzz: true, quality: 'auto' });
+const pick = <T,>(v: unknown, l: readonly T[], d: T) => (l.includes(v as T) ? (v as T) : d), num = (v: unknown, a: number, b: number, d: number) => (typeof v === 'number' && Number.isFinite(v) ? Math.min(b, Math.max(a, v)) : d);
+export function loadSettings(): Settings { const d = defaults(); try { const s = JSON.parse(localStorage.getItem(KEY) ?? '{}') as Record<string, unknown>; return { level: pick(s.level, ['easy', 'normal', 'hard'] as const, d.level), music: num(s.music, 0, 1, d.music), fx: num(s.fx, 0, 1, d.fx), steer: num(s.steer, 0.6, 1.6, d.steer), soft: typeof s.soft === 'boolean' ? s.soft : d.soft, intro: !!s.intro, buzz: s.buzz !== false, quality: pick(s.quality, ['auto', 'high', 'balanced', 'low'] as const, d.quality) }; } catch { return d; } }
+export function saveSettings(s: Settings) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* this visit only */ } }

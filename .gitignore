@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+__MACOSX/
+
+# 截图原图（README 只使用压缩后的 jpg）
+screenshot/originals/
+screenshot/*.png
