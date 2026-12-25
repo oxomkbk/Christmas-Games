@@ -65,7 +65,9 @@ npm run preview    # 预览构建结果 → http://localhost:4173
 
 `dist/` 是**纯静态站点**，资源全部使用相对路径，可以直接丢到任意静态托管（GitHub Pages、Vercel、Netlify、Nginx 子目录都可以）。
 
-> ⚠️ 必须通过 `http://` 或 `https://` 打开。直接双击 `index.html` 用 `file://` 协议是玩不了的，浏览器会拦截 ES Module。
+**GitHub Pages 部署**：直接在仓库 Settings → Pages 里选择 `main` 分支的根目录（`/`）即可，无需改任何设置。仓库根目录的 `index.html` 会自动跳转到构建好的 `dist/`；也可以直接访问 `https://你的用户名.github.io/仓库名/dist/`。源码的开发入口是 `game.html`。
+
+> ⚠️ 必须通过 `http://` 或 `https://` 打开。直接双击 `dist/index.html` 用 `file://` 协议是玩不了的，浏览器会拦截 ES Module。
 >
 > 💡 **不想装环境？** 仓库里已经带了构建好的 `dist/`，进入 `dist` 目录起一个静态服务器就能直接玩，例如：
 
@@ -205,6 +207,8 @@ src/
 tools/
   music/synth.cpp        音乐与音效合成器（C++）
   check.mjs / run.mjs    自动浏览器检查
+game.html                应用入口（Vite 开发与构建）
+index.html               仓库根入口：GitHub Pages 下自动跳转到 dist/
 dist/                    已构建好的静态站点
 ```
 
@@ -226,7 +230,7 @@ URL=http://localhost:4173/ npm run check  # 终端 B
 ## ❓ 常见问题
 
 **打不开 / 黑屏？**
-请确认是通过 `http://` 打开的，而不是双击 `index.html`；并确认浏览器支持 WebGL2（Chrome、Edge、Safari 15+、Firefox 均可）。
+请确认是通过 `http://` 打开的，而不是双击 `dist/index.html`；并确认浏览器支持 WebGL2（Chrome、Edge、Safari 15+、Firefox 均可）。
 
 **没有声音？**
 浏览器禁止自动播放音频，需要先在开始页点一下「出发」或任意按钮。也可以按 `M` 开关声音。
@@ -241,7 +245,7 @@ URL=http://localhost:4173/ npm run check  # 终端 B
 开发模式下改 `public/blessing.config.json`；直接部署 `dist/` 时改 `dist/blessing.config.json`，改完强制刷新一下浏览器。
 
 **社交分享没有大图？**
-`public/cover.jpg` 已经准备好，但社交平台需要完整网址，请把 `index.html` 里的 `og:image` 改成 `https://你的域名/cover.jpg`。
+`public/cover.jpg` 已经准备好，但社交平台需要完整网址，请把 `game.html`（以及构建后的 `dist/index.html`）里的 `og:image` 改成 `https://你的域名/cover.jpg`。
 
 **手机能玩吗？**
 可以。触屏滑动转向，轻触或上划跳跃，其余按钮都做了适配；画质会自动降档。
